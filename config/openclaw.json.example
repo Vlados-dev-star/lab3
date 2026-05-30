@@ -1,0 +1,43 @@
+{
+  "secrets": {
+    "providers": {
+      "default": {
+        "source": "env",
+        "allowlist": [
+          "TELEGRAM_BOT_TOKEN",
+          "LITELLM_MASTER_KEY"
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "workspace": "/home/openclaw/.openclaw/workspace",
+      "model": "openai/main-model"
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "openai": {
+        "baseUrl": "http://127.0.0.1:4000/v1",
+        "apiKey": {
+          "source": "env",
+          "provider": "default",
+          "id": "LITELLM_MASTER_KEY"
+        },
+        "auth": "api-key",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "main-model",
+            "name": "LiteLLM main model",
+            "input": ["text"],
+            "contextWindow": 128000,
+            "maxTokens": 4096
+          }
+        ]
+      }
+    }
+  }
+}

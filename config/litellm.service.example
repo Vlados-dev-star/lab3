@@ -1,0 +1,16 @@
+[Unit]
+Description=LiteLLM Proxy
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/openclaw
+Environment=HOME=/home/openclaw
+EnvironmentFile=/home/openclaw/.litellm/.env
+ExecStart=/home/openclaw/litellm-env/bin/litellm --config /home/openclaw/.litellm/config.yaml --port 4000 --host 127.0.0.1
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

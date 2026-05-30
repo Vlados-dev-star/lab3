@@ -1,0 +1,29 @@
+LiteLLM fallback test
+Endpoint: POST http://127.0.0.1:24560/v1/chat/completions
+Model: main-model
+Temporary first provider: gemini/gemini-2.5-flash with intentionally broken api_key env BROKEN_FALLBACK_TEST_KEY
+Fallback provider: groq/llama-3.3-70b-versatile
+HTTP status: 200
+Response body:
+{"id":"chatcmpl-5f8cdb3b-7c64-4155-bc82-1a204f1055a3","created":1780164922,"model":"main-model","object":"chat.completion","system_fingerprint":"fp_f8b414701e","choices":[{"finish_reason":"stop","index":0,"message":{"content":"FALLBACK_OK","role":"assistant"}}],"usage":{"completion_tokens":5,"prompt_tokens":46,"total_tokens":51,"queue_time":0.048158497,"prompt_time":0.004230893,"completion_time":0.006706424,"total_time":0.010937317},"x_groq":{"id":"req_01ksx1j2pvf63r203cm6mjty5g","seed":2085810600},"service_tier":"auto"}
+
+May 30 18:04:18 ruvds-mynb0 litellm[820]: INFO:     127.0.0.1:44516 - "GET /sso/get/ui_settings HTTP/1.1" 200 OK
+May 30 18:04:18 ruvds-mynb0 litellm[820]: INFO:     127.0.0.1:44566 - "GET /v2/team/list?page=1&page_size=100 HTTP/1.1" 200 OK
+May 30 18:04:18 ruvds-mynb0 litellm[820]: INFO:     127.0.0.1:44540 - "GET /in_product_nudges HTTP/1.1" 200 OK
+May 30 18:04:18 ruvds-mynb0 litellm[820]: INFO:     127.0.0.1:44530 - "GET /organization/list HTTP/1.1" 200 OK
+May 30 18:04:18 ruvds-mynb0 litellm[820]: INFO:     127.0.0.1:44534 - "GET /models?include_model_access_groups=True HTTP/1.1" 200 OK
+May 30 18:04:33 ruvds-mynb0 litellm[820]: INFO:     127.0.0.1:56934 - "GET /v1/agents HTTP/1.1" 200 OK
+May 30 18:04:33 ruvds-mynb0 litellm[820]: INFO:     127.0.0.1:56906 - "GET /organization/list HTTP/1.1" 200 OK
+May 30 18:04:33 ruvds-mynb0 litellm[820]: INFO:     127.0.0.1:56922 - "GET /customer/list HTTP/1.1" 200 OK
+May 30 18:04:33 ruvds-mynb0 litellm[820]: INFO:     127.0.0.1:56920 - "GET /team/list HTTP/1.1" 200 OK
+May 30 18:04:33 ruvds-mynb0 litellm[820]: INFO:     127.0.0.1:56942 - "GET /v2/user/info HTTP/1.1" 200 OK
+May 30 18:04:33 ruvds-mynb0 litellm[820]: INFO:     127.0.0.1:56954 - "GET /user/list?page=1&page_size=50 HTTP/1.1" 200 OK
+May 30 18:04:44 ruvds-mynb0 litellm[820]: INFO:     127.0.0.1:57692 - "GET /v1/agents HTTP/1.1" 200 OK
+May 30 18:04:44 ruvds-mynb0 litellm[820]: INFO:     127.0.0.1:57688 - "GET /customer/list HTTP/1.1" 200 OK
+May 30 18:04:44 ruvds-mynb0 litellm[820]: INFO:     127.0.0.1:57698 - "GET /v2/user/info HTTP/1.1" 200 OK
+May 30 18:04:44 ruvds-mynb0 litellm[820]: INFO:     127.0.0.1:57676 - "GET /team/list HTTP/1.1" 200 OK
+May 30 18:04:44 ruvds-mynb0 litellm[820]: INFO:     127.0.0.1:57714 - "GET /user/list?page=1&page_size=50 HTTP/1.1" 200 OK
+May 30 18:04:44 ruvds-mynb0 litellm[820]: INFO:     127.0.0.1:57664 - "GET /organization/list HTTP/1.1" 200 OK
+May 30 18:17:12 ruvds-mynb0 litellm[1881]:     main-model
+May 30 18:17:12 ruvds-mynb0 litellm[1881]:     main-model
+May 30 18:17:51 ruvds-mynb0 litellm[1881]: INFO:     127.0.0.1:55282 - "GET /v1/models HTTP/1.1" 200 OK
